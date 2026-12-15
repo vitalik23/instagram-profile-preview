@@ -30,7 +30,10 @@ export function usedImageIds(d: AppData) {
   const s = new Set<string>()
   for (const p of d.profiles) {
     if (p.avatarId) s.add(p.avatarId)
-    for (const post of p.posts) s.add(post.imageId)
+    for (const post of p.posts) {
+      s.add(post.imageId)
+      post.extraIds?.forEach((i) => s.add(i))
+    }
     for (const h of p.highlights) {
       if (h.coverId) s.add(h.coverId)
       h.storyIds.forEach((i) => s.add(i))
@@ -52,7 +55,7 @@ interface Store {
   setTheme: (t: Theme) => void
   setAspect: (a: Aspect) => void
   updateProfile: (patch: Partial<Profile>) => void
-  addPosts: (imageIds: string[]) => void
+  addPosts: (imageIds: string[], asCarousel?: boolean) => void
   updatePost: (id: string, patch: Partial<Post>) => void
   removePost: (id: string) => void
   movePost: (fromId: string, toId: string) => void
@@ -94,23 +97,22 @@ export const useStore = create<Store>((set) => {
     setTheme: (theme) => setData((d) => ({ ...d, theme })),
     setAspect: (aspect) => setData((d) => ({ ...d, aspect })),
     updateProfile: (patch) => setProfile((p) => ({ ...p, ...patch })),
-    addPosts: (imageIds) =>
-      setProfile((p) => ({
-        ...p,
-        posts: [
-          ...imageIds.map((imageId) => ({
-            id: uid(),
-            imageId,
-            pinned: false,
-            reel: false,
-            views: '',
-            posX: 50,
-            posY: 50,
-            zoom: 1,
-          })),
-          ...p.posts,
-        ],
-      })),
+    addPosts: (imageIds, asCarousel = false) =>
+      setProfile((p) => {
+        const mk = (imageId: string, extraIds: string[] = []): Post => ({
+          id: uid(),
+          imageId,
+          extraIds,
+          pinned: false,
+          reel: false,
+          views: '',
+          posX: 50,
+          posY: 50,
+          zoom: 1,
+        })
+        const fresh = asCarousel ? [mk(imageIds[0], imageIds.slice(1))] : imageIds.map((i) => mk(i))
+        return { ...p, posts: [...fresh, ...p.posts] }
+      }),
     updatePost: (id, patch) =>
       setProfile((p) => ({ ...p, posts: p.posts.map((x) => (x.id === id ? { ...x, ...patch } : x)) })),
     removePost: (id) => setProfile((p) => ({ ...p, posts: p.posts.filter((x) => x.id !== id) })),

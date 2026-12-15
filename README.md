@@ -7,7 +7,7 @@ nothing is uploaded anywhere.
 ## Features
 
 - Profile header: avatar (with optional story ring), username, name, counters, bio with #tags/@mentions, link
-- 3-column grid with 1:1 or 4:5 tiles, multi-select upload, long-press drag to reorder,
+- 3-column grid with 1:1 or 4:5 tiles, multi-photo (carousel) posts with swipe viewer, multi-select upload, long-press drag to reorder,
   per-photo crop (position + zoom), pinned / video badges, view counts, replace, delete
 - Highlights with covers and a full-screen story viewer (tap left/right, hold to pause)
 - Several draft profiles to compare grid variants (duplicate, rename, delete)

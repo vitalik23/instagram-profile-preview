@@ -3,7 +3,10 @@ export type Theme = 'dark' | 'light'
 
 export interface Post {
   id: string
+  /** Cover photo (first slide) */
   imageId: string
+  /** Further slides of a multi-photo post */
+  extraIds?: string[]
   pinned: boolean
   reel: boolean
   views: string

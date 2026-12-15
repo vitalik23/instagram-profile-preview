@@ -671,3 +671,117 @@ textarea {
   font-size: 14px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
+
+/* multi-photo posts */
+.btn.big {
+  justify-content: flex-start;
+  padding: 14px 16px;
+  font-size: 15px;
+}
+.post-view {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: var(--bg);
+  overflow-y: auto;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+}
+.carousel {
+  position: relative;
+}
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--surface);
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.carousel-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 0 0;
+}
+.carousel-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+.carousel-dots span.on {
+  background: var(--accent);
+}
+.post-actions {
+  display: flex;
+  gap: 16px;
+  padding: 4px 14px;
+  margin-top: -16px;
+}
+.post-hint {
+  padding: 4px 14px;
+}
+.slides {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.slide-thumb {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.slide-num {
+  position: absolute;
+  left: 4px;
+  bottom: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.slide-move {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: rgba(0, 0, 0, 0.5);
+}
+.slide-move button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 5px 0;
+  color: #fff;
+}
+.slide-move button:disabled {
+  opacity: 0.3;
+}

@@ -9,7 +9,7 @@ import {
 } from '@dnd-kit/core'
 import { rectSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Clapperboard, Eye, ImagePlus, Pin } from 'lucide-react'
+import { Clapperboard, Eye, ImagePlus, Layers, Pin } from 'lucide-react'
 import { useRef } from 'react'
 import { useActiveProfile, useStore } from '../store'
 import type { Post } from '../types'
@@ -35,8 +35,16 @@ function Tile({ post, onOpen }: { post: Post; onOpen: (id: string) => void }) {
           transformOrigin: `${post.posX}% ${post.posY}%`,
         }}
       />
-      {(post.pinned || post.reel) && (
-        <span className="tile-badge">{post.pinned ? <Pin size={16} fill="currentColor" /> : <Clapperboard size={16} />}</span>
+      {(post.pinned || post.reel || !!post.extraIds?.length) && (
+        <span className="tile-badge">
+          {post.pinned ? (
+            <Pin size={16} fill="currentColor" />
+          ) : post.extraIds?.length ? (
+            <Layers size={16} />
+          ) : (
+            <Clapperboard size={16} />
+          )}
+        </span>
       )}
       {post.views && (
         <span className="tile-views">
