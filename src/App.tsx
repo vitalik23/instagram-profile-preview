@@ -9,6 +9,7 @@ import { HighlightEditor } from './components/HighlightEditor'
 import { Highlights } from './components/Highlights'
 import { PostEditor } from './components/PostEditor'
 import { PostViewer } from './components/PostViewer'
+import { PostComposer } from './components/PostComposer'
 import { Sheet } from './components/Sheet'
 import { ProfileHeader } from './components/ProfileHeader'
 import { SettingsSheet } from './components/SettingsSheet'
@@ -23,6 +24,7 @@ type Modal =
   | { kind: 'drafts' }
   | { kind: 'settings' }
   | { kind: 'add' }
+  | { kind: 'compose'; ids: string[]; carousel: boolean }
   | { kind: 'view'; id: string }
   | { kind: 'post'; id: string }
   | { kind: 'story'; id: string }
@@ -32,7 +34,6 @@ type Modal =
 export default function App() {
   const ready = useStore((s) => s.ready)
   const theme = useStore((s) => s.data.theme)
-  const addPosts = useStore((s) => s.addPosts)
   const p = useActiveProfile()
   const [modal, setModal] = useState<Modal>(null)
   const [progress, setProgress] = useState<string | null>(null)
@@ -63,7 +64,7 @@ export default function App() {
       alert('Не вдалося додати фото: ' + (e as Error).message)
     } finally {
       // Selected order = gallery order; the first picked photo ends up top-left.
-      if (ids.length) addPosts(ids, carouselRef.current && ids.length > 1)
+      if (ids.length) setModal({ kind: 'compose', ids, carousel: carouselRef.current && ids.length > 1 })
       setProgress(null)
     }
   }
@@ -133,6 +134,9 @@ export default function App() {
           </button>
           <p className="hint">Фото йдуть у тому порядку, в якому ти їх вибрав. Порядок у пості можна змінити потім.</p>
         </Sheet>
+      )}
+      {modal?.kind === 'compose' && (
+        <PostComposer ids={modal.ids} carousel={modal.carousel} onClose={() => setModal(null)} />
       )}
       {modal?.kind === 'view' && (
         <PostViewer postId={modal.id} onClose={() => setModal(null)} onEdit={() => setModal({ kind: 'post', id: modal.id })} />

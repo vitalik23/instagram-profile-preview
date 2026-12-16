@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { gcImages, loadData, saveData } from './db'
-import type { AppData, Aspect, Highlight, Post, Profile, Theme } from './types'
+import type { AppData, Aspect, Framing, Highlight, Post, Profile, Theme } from './types'
 import { uid } from './util'
 
 export function newProfile(draftName = 'Чернетка 1'): Profile {
@@ -55,7 +55,7 @@ interface Store {
   setTheme: (t: Theme) => void
   setAspect: (a: Aspect) => void
   updateProfile: (patch: Partial<Profile>) => void
-  addPosts: (imageIds: string[], asCarousel?: boolean) => void
+  addPosts: (items: { ids: string[]; framing: Framing }[]) => void
   updatePost: (id: string, patch: Partial<Post>) => void
   removePost: (id: string) => void
   movePost: (fromId: string, toId: string) => void
@@ -97,20 +97,20 @@ export const useStore = create<Store>((set) => {
     setTheme: (theme) => setData((d) => ({ ...d, theme })),
     setAspect: (aspect) => setData((d) => ({ ...d, aspect })),
     updateProfile: (patch) => setProfile((p) => ({ ...p, ...patch })),
-    addPosts: (imageIds, asCarousel = false) =>
+    addPosts: (items) =>
       setProfile((p) => {
-        const mk = (imageId: string, extraIds: string[] = []): Post => ({
+        const fresh: Post[] = items.map(({ ids, framing }) => ({
           id: uid(),
-          imageId,
-          extraIds,
+          imageId: ids[0],
+          extraIds: ids.slice(1),
+          framing,
           pinned: false,
           reel: false,
           views: '',
           posX: 50,
           posY: 50,
           zoom: 1,
-        })
-        const fresh = asCarousel ? [mk(imageIds[0], imageIds.slice(1))] : imageIds.map((i) => mk(i))
+        }))
         return { ...p, posts: [...fresh, ...p.posts] }
       }),
     updatePost: (id, patch) =>

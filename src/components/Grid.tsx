@@ -13,7 +13,7 @@ import { Clapperboard, Eye, ImagePlus, Layers, Pin } from 'lucide-react'
 import { useRef } from 'react'
 import { useActiveProfile, useStore } from '../store'
 import type { Post } from '../types'
-import { Img } from './Img'
+import { GridThumb } from './GridThumb'
 
 function Tile({ post, onOpen }: { post: Post; onOpen: (id: string) => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: post.id })
@@ -26,15 +26,7 @@ function Tile({ post, onOpen }: { post: Post; onOpen: (id: string) => void }) {
       {...listeners}
       onClick={() => onOpen(post.id)}
     >
-      <Img
-        id={post.imageId}
-        className="tile-img"
-        style={{
-          objectPosition: `${post.posX}% ${post.posY}%`,
-          transform: post.zoom !== 1 ? `scale(${post.zoom})` : undefined,
-          transformOrigin: `${post.posX}% ${post.posY}%`,
-        }}
-      />
+      <GridThumb post={post} />
       {(post.pinned || post.reel || !!post.extraIds?.length) && (
         <span className="tile-badge">
           {post.pinned ? (

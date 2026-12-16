@@ -6,7 +6,10 @@ import { useActiveProfile, useStore } from '../store'
 import { uid } from '../util'
 import { FilePicker } from './FilePicker'
 import { Img } from './Img'
+import { GridThumb } from './GridThumb'
 import { Sheet } from './Sheet'
+import { FramingEditor } from './FramingEditor'
+import { useFraming } from '../useFraming'
 
 export function PostEditor({ postId, onClose }: { postId: string; onClose: () => void }) {
   const p = useActiveProfile()
@@ -16,6 +19,7 @@ export function PostEditor({ postId, onClose }: { postId: string; onClose: () =>
   const addInput = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const post = p.posts.find((x) => x.id === postId)
+  const framing = useFraming(post)
   if (!post) return null
   const up = (patch: Parameters<typeof updatePost>[1]) => updatePost(post.id, patch)
   const slides = [post.imageId, ...(post.extraIds ?? [])]
@@ -47,19 +51,14 @@ export function PostEditor({ postId, onClose }: { postId: string; onClose: () =>
   }
 
   return (
-    <Sheet title="Публікація" onClose={onClose}>
+    <Sheet title="Редагувати пост" onClose={onClose}>
+      <h3>Формат поста</h3>
+      <FramingEditor ids={slides} framing={framing} onChange={(f) => up({ framing: f })} />
+      <h3>Мініатюра в сітці</h3>
       <div className={`crop-preview ${aspect === '4:5' ? 'r45' : 'r11'}`}>
-        <Img
-          id={post.imageId}
-          className="tile-img"
-          style={{
-            objectPosition: `${post.posX}% ${post.posY}%`,
-            transform: `scale(${post.zoom})`,
-            transformOrigin: `${post.posX}% ${post.posY}%`,
-          }}
-        />
+        <GridThumb post={post} />
       </div>
-      <p className="hint">Так пост виглядатиме в сітці ({aspect}). Кадрування першого фото:</p>
+      <p className="hint">Так пост виглядатиме в сітці профілю ({aspect}).{framing.fit === 'contain' ? ' Для постів з полями повзунки нижче не діють.' : ''}</p>
       <label className="field">
         <span>По горизонталі</span>
         <input type="range" min={0} max={100} value={post.posX} onChange={(e) => up({ posX: +e.target.value })} />

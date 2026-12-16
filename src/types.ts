@@ -1,5 +1,19 @@
 export type Aspect = '1:1' | '4:5'
 export type Theme = 'dark' | 'light'
+export type RatioKey = 'original' | '1:1' | '4:5' | '16:9'
+export type Fit = 'cover' | 'contain'
+export type Pad = 'white' | 'black'
+
+/** How the photos of a post are framed in the post view. */
+export interface Framing {
+  ratioKey: RatioKey
+  /** width / height of the post frame */
+  frame: number
+  fit: Fit
+  pad: Pad
+  /** Per photo focus point (0..100) when the photo fills the frame */
+  focus: Record<string, [number, number]>
+}
 
 export interface Post {
   id: string
@@ -7,6 +21,7 @@ export interface Post {
   imageId: string
   /** Further slides of a multi-photo post */
   extraIds?: string[]
+  framing?: Framing
   pinned: boolean
   reel: boolean
   views: string
